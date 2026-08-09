@@ -1,119 +1,447 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhanutheja | Build & Release Engineer Portfolio</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f4f6f9;
-      color: #333;
-    }
-    header {
-      background: #2c3e50;
-      color: white;
-      padding: 40px 20px;
-      text-align: center;
-    }
-    header h1 {
-      margin: 10px 0;
-      font-size: 2.2rem;
-    }
-    header p {
-      font-size: 1.1rem;
-    }
-    .container {
-      width: 85%;
-      margin: 20px auto;
-      max-width: 1100px;
-    }
-    section {
-      background: white;
-      padding: 25px;
-      margin-bottom: 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.08);
-    }
-    h2 {
-      border-bottom: 2px solid #3498db;
-      padding-bottom: 8px;
-      margin-bottom: 15px;
-      color: #2c3e50;
-    }
-    ul {
-      padding-left: 20px;
-    }
-    .skills-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 10px;
-    }
-    .skills-list li {
-      background: #ecf0f1;
-      padding: 8px;
-      border-radius: 5px;
-    }
-    .contact a {
-      color: #3498db;
-      text-decoration: none;
-    }
-    footer {
-      background: #2c3e50;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bhanutheja - Release Management and IT Application Owner Portfolio">
+<title>Bhanutheja | Release Management Portfolio</title>
+<style>
+:root{
+  --bg:#f8f9fa;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#4b5563;
+  --primary:#1f5fae;
+  --border:#d9dee5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1080px,92%);margin:auto}
+header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+nav{
+  min-height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{font-size:1.35rem;font-weight:700;color:var(--primary)}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links a{font-size:.92rem;font-weight:600;color:var(--text)}
+.nav-links a:hover{color:var(--primary)}
+
+.hero{
+  padding:75px 0;
+  background:#f8f9fa;
+  border-bottom:1px solid var(--border);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.6fr .8fr;
+  gap:50px;
+  align-items:center;
+}
+.label{
+  display:inline-block;
+  color:var(--primary);
+  font-size:.85rem;
+  font-weight:700;
+  margin-bottom:12px;
+}
+h1{font-size:3.2rem;line-height:1.1;margin-bottom:12px}
+.hero h2{font-size:1.35rem;color:var(--primary);margin-bottom:18px}
+.hero p{max-width:700px;color:var(--muted)}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{
+  display:inline-block;
+  padding:10px 17px;
+  border-radius:6px;
+  font-weight:700;
+  border:1px solid var(--primary);
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-outline{background:#fff;color:var(--primary)}
+
+.profile{
+  background:#fff;
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:10px;
+}
+.profile-initial{
+  width:70px;height:70px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:#e8eef5;
+  color:var(--primary);
+  font-size:2rem;font-weight:700;
+  margin-bottom:18px;
+}
+.profile p{color:var(--muted);font-size:.94rem}
+
+section{padding:65px 0}
+.section-title{font-size:2rem;margin-bottom:7px}
+.section-subtitle{color:var(--muted);margin-bottom:28px}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:24px;
+}
+.card h3{margin-bottom:12px;color:#1f2937}
+.card p{color:var(--muted)}
+.card ul{padding-left:20px;color:var(--muted)}
+.card li{margin-bottom:7px}
+
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skill{
+  padding:6px 10px;
+  background:#f1f3f5;
+  border:1px solid #e1e5e9;
+  border-radius:5px;
+  font-size:.86rem;
+  color:#374151;
+}
+
+.timeline{border-left:2px solid #cbd5e1;padding-left:28px}
+.timeline-item{position:relative;margin-bottom:28px}
+.timeline-item:before{
+  content:"";
+  position:absolute;
+  width:11px;height:11px;
+  background:var(--primary);
+  border-radius:50%;
+  left:-35px;
+  top:7px;
+}
+.date{color:var(--primary);font-weight:700;font-size:.9rem;margin-bottom:8px}
+
+.lifecycle{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.step{
+  padding:9px 12px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:5px;
+  font-weight:600;
+  font-size:.9rem;
+}
+.arrow{color:var(--primary);font-weight:bold}
+
+.contact{
+  background:#fff;
+  border:1px solid var(--border);
+  padding:35px;
+  border-radius:10px;
+}
+.contact p{color:var(--muted);margin:10px 0 20px}
+
+footer{
+  background:#1f2937;
+  color:#d1d5db;
+  text-align:center;
+  padding:25px 0;
+  font-size:.9rem;
+}
+
+@media(max-width:800px){
+  .nav-links{display:none}
+  .hero-grid,.grid-2,.grid-3{grid-template-columns:1fr}
+  h1{font-size:2.5rem}
+  .hero{padding:55px 0}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>Bhanutheja</h1>
-    <p>Associate Software Engineer | Build & Release | Application Owner</p>
-    <p>📍 Coimbatore, Tamil Nadu | 📧 <a href="mailto:bhanutheja09@gmail.com" style="color:#1abc9c;">bhanutheja09@gmail.com</a> | 
-       <a href="https://linkedin.com/in/bhanutheja-r-b8b691177" target="_blank" style="color:#1abc9c;">LinkedIn</a></p>
-  </header>
 
-  <div class="container">
-    <section>
-      <h2>Professional Summary</h2>
-      <p>Build and Release Engineer with 5 years of experience in application development, change and release 
-         management, and enterprise IT application ownership. Skilled in CI/CD pipelines, change approvals 
-         (ServiceNow/RFC), governance, Java development, cloud migrations (GCP), and deployment automation. 
-         Proven record of delivering scalable, reliable, and secure enterprise solutions.</p>
-    </section>
+<header>
+<div class="container">
+<nav>
+<a href="#home" class="logo">Bhanutheja</a>
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
 
-    <section>
-      <h2>Technical Skills</h2>
-      <ul class="skills-list">
-        <li><b>Languages:</b> Core Java, Oracle SQL, HTML5, CSS, Angular (Basic)</li>
-        <li><b>Build & Release:</b> CI/CD (GitHub Actions), RFC, SLA enforcement, audit compliance</li>
-        <li><b>Tools:</b> Git, GitLab, Bitbucket, JIRA, Confluence, ServiceNow</li>
-        <li><b>Build Tools:</b> Maven, TeamCity</li>
-        <li><b>Cloud:</b> Google Cloud Platform (Migration, Deployment, Monitoring)</li>
-        <li><b>Servers:</b> WebLogic, Tomcat</li>
-        <li><b>Scripting:</b> Shell (basic)</li>
-        <li><b>Other:</b> Agile (Scrum), Incident Management, Root Cause Analysis</li>
-      </ul>
-    </section>
+<main>
 
-    <section>
-      <h2>Professional Experience</h2>
-      <h3>Associate Software Engineer (Build & Release | Application Owner)</h3>
-      <p><b>KGiSL | Coimbatore, Tamil Nadu</b> <br> June 2021 – Present</p>
-      <ul>
-        <li>Maintained CI/CD pipelines on GitHub, automating build and deployment on GCP.</li>
-        <li>Led release management: RFC creation, CAB approvals, governance enforcement.</li>
-        <li>Migrated legacy applications to GCP, improving scalability and reducing costs.</li>
-        <li>Collaborated with DevOps to reduce release cycles through automation.</li>
-        <li>Implemented governance controls ensuring compliance and security.</li>
-      </ul>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<span class="label">SENIOR ASSOCIATE SOFTWARE ENGINEER</span>
+<h1>Bhanutheja</h1>
+<h2>Release Management | IT Application Owner | Release Engineer</h2>
+<p>
+Release Management professional with 5 years 10 months of experience in
+release planning, deployment coordination, change management, governance,
+production support, CI/CD, and cloud migration.
+</p>
+<div class="buttons">
+<a class="btn btn-primary" href="#experience">View Experience</a>
+<a class="btn btn-outline" href="mailto:bhanuthejanaik@gmail.com">Email Me</a>
+<a class="btn btn-outline" href="https://www.linkedin.com/in/bhanutheja-r-b8b691177" target="_blank">LinkedIn</a>
+</div>
+</div>
 
-      <h3>Associate Software Engineer, R&D</h3>
-      <p><b>ThriveTec Private Limited | Bangalore, Karnataka</b> <br> Oct 2020 – May 2021</p>
-      <ul>
-        <li>Supported build & release cycles for Angular/Ionic applications in e-commerce.</li>
-        <li>Coordinated environment configuration and deployments.</li>
-        <li>Worked with QA
+<div class="profile">
+<img src="profile.jpg" alt="Bhanutheja Profile Photo" class="profile-photo">
+<h3>Release Engineer</h3>
+<p>IT Application Owner</p>
+<p><strong>Experience:</strong> 5 Years 10 Months</p>
+<p><strong>Location:</strong> Coimbatore, Tamil Nadu</p>
+<p><strong>Client:</strong> Deutsche Bank</p>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<h2 class="section-title">About Me</h2>
+<p class="section-subtitle">Enterprise software delivery and release management professional.</p>
+<div class="grid-2">
+<div class="card">
+<h3>Professional Summary</h3>
+<p>
+Experienced in managing software releases across Development, UAT,
+Pre-Production, and Production environments. Skilled in release planning,
+readiness reviews, Go/No-Go coordination, CAB approvals, risk management,
+rollback planning, production validation, and stakeholder communication.
+</p>
+</div>
+<div class="card">
+<h3>Core Responsibilities</h3>
+<ul>
+<li>End-to-end release planning and scheduling</li>
+<li>Release governance and change management</li>
+<li>Deployment coordination and production readiness</li>
+<li>Go/No-Go and CAB coordination</li>
+<li>Risk, dependency and rollback management</li>
+<li>Production support and post-release validation</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<h2 class="section-title">Technical Skills</h2>
+<p class="section-subtitle">Tools, technologies and delivery capabilities.</p>
+
+<div class="grid-3">
+<div class="card">
+<h3>Release Management</h3>
+<div class="skills">
+<span class="skill">Release Planning</span>
+<span class="skill">Release Scheduling</span>
+<span class="skill">Release Governance</span>
+<span class="skill">Go/No-Go</span>
+<span class="skill">CAB / RFC</span>
+<span class="skill">Change Management</span>
+<span class="skill">Risk Management</span>
+<span class="skill">Rollback Planning</span>
+</div>
+</div>
+
+<div class="card">
+<h3>Tools & CI/CD</h3>
+<div class="skills">
+<span class="skill">ServiceNow</span>
+<span class="skill">Jira</span>
+<span class="skill">Confluence</span>
+<span class="skill">Git</span>
+<span class="skill">GitHub</span>
+<span class="skill">GitLab</span>
+<span class="skill">Maven</span>
+<span class="skill">TeamCity</span>
+<span class="skill">GitHub Actions</span>
+<span class="skill">Artifactory</span>
+</div>
+</div>
+
+<div class="card">
+<h3>Technology & Cloud</h3>
+<div class="skills">
+<span class="skill">Java</span>
+<span class="skill">Spring Boot</span>
+<span class="skill">Oracle SQL</span>
+<span class="skill">PostgreSQL</span>
+<span class="skill">GCP</span>
+<span class="skill">Tomcat</span>
+<span class="skill">WebLogic</span>
+<span class="skill">Angular Basic</span>
+<span class="skill">Bash Basic</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+<h2 class="section-title">Professional Experience</h2>
+<p class="section-subtitle">Release engineering and application ownership experience.</p>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="card">
+<h3>Senior Associate Software Engineer</h3>
+<div class="date">June 2021 – Present | KGiSL | Client: Deutsche Bank</div>
+<h4>Release Engineer | IT Application Owner</h4>
+<ul>
+<li>Planned and coordinated software releases across Development, UAT, Pre-Production and Production.</li>
+<li>Managed deployment planning, Go/No-Go approvals, change management and rollback planning.</li>
+<li>Coordinated Development, QA, DevOps, Infrastructure, Security, Operations and Business teams.</li>
+<li>Prepared release notes, deployment plans, implementation checklists and validation reports.</li>
+<li>Coordinated ServiceNow changes, RFCs, CAB approvals and release governance.</li>
+<li>Supported CI/CD deployment coordination, build validation and artifact verification.</li>
+<li>Supported On-Premises to GCP migration and Oracle-to-PostgreSQL migration activities.</li>
+<li>Provided production support and post-deployment validation.</li>
+</ul>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="card">
+<h3>Associate Software Engineer – R&D</h3>
+<div class="date">October 2020 – May 2021 | ThriveTec Private Limited | Bangalore</div>
+<ul>
+<li>Supported build and release activities for Angular and Ionic-based applications.</li>
+<li>Coordinated build validation, issue tracking and deployment readiness.</li>
+<li>Maintained environment configurations and release documentation.</li>
+<li>Supported Agile software development and release processes.</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+<h2 class="section-title">Projects</h2>
+<p class="section-subtitle">Selected enterprise application and migration experience.</p>
+
+<div class="grid-2">
+
+<div class="card">
+<h3>Trade Pay</h3>
+<p><strong>Role:</strong> Release Engineer | IT Application Owner</p>
+<ul>
+<li>Release planning and deployment coordination.</li>
+<li>ServiceNow change, CAB and governance coordination.</li>
+<li>Risk, dependency and rollback management.</li>
+<li>On-Premises to GCP migration support.</li>
+<li>Oracle to PostgreSQL / Cloud SQL migration support.</li>
+<li>CI/CD deployment and post-release validation.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>CBOS</h3>
+<p><strong>Role:</strong> Release Engineer | Application Support</p>
+<ul>
+<li>Application release coordination across environments.</li>
+<li>Deployment readiness and dependency tracking.</li>
+<li>Technical and business stakeholder coordination.</li>
+<li>Production deployment and post-release validation.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>E-Commerce Platform</h3>
+<p><strong>Technology:</strong> Java, Spring Boot, Thymeleaf, Maven, Tomcat, MySQL</p>
+<ul>
+<li>Supported end-to-end build and release activities.</li>
+<li>Managed Maven builds, dependencies and deployment artifacts.</li>
+<li>Supported Tomcat deployments and MySQL database changes.</li>
+<li>Maintained version-controlled deployment packages.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Cloud & Database Migration</h3>
+<p><strong>Platform:</strong> Google Cloud Platform</p>
+<ul>
+<li>Supported enterprise application migration to GCP.</li>
+<li>Supported Oracle-to-PostgreSQL / Cloud SQL migration.</li>
+<li>Coordinated environment readiness and deployment validation.</li>
+<li>Tracked application, infrastructure, network and security dependencies.</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2 class="section-title">Release Management Lifecycle</h2>
+<p class="section-subtitle">Structured approach for reliable and controlled releases.</p>
+<div class="lifecycle">
+<span class="step">Release Planning</span><span class="arrow">→</span>
+<span class="step">Scope & Dependencies</span><span class="arrow">→</span>
+<span class="step">Build Validation</span><span class="arrow">→</span>
+<span class="step">QA / UAT</span><span class="arrow">→</span>
+<span class="step">Readiness Review</span><span class="arrow">→</span>
+<span class="step">CAB / Change</span><span class="arrow">→</span>
+<span class="step">Go / No-Go</span><span class="arrow">→</span>
+<span class="step">Production Deployment</span><span class="arrow">→</span>
+<span class="step">Post-Release Validation</span>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="contact">
+<h2>Let's Connect</h2>
+<p>
+Open to opportunities in Release Management, Release Engineering,
+IT Application Ownership, Application Maintenance, Release Engineering
+and Cloud Release Management.
+</p>
+<div class="buttons">
+<a class="btn btn-primary" href="mailto:bhanuthejanaik@gmail.com">bhanuthejanaik@gmail.com</a>
+<a class="btn btn-outline" href="https://www.linkedin.com/in/bhanutheja-r-b8b691177" target="_blank">LinkedIn Profile</a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Bhanutheja | Release Management & IT Application Owner</p>
+</footer>
+
+</body>
+</html>
